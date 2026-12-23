@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://solko.local/kpi/collect-result.schema.json",
+  "title": "SOLKO KPI Dashboard - 수집 결과",
+  "description": "수집기(C#)가 PDM에서 읽은 원본 값. 해석과 계산은 packages/core가 한다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "collectedAt", "durationMs", "vault", "cardList", "folders", "warnings"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "collectedAt": { "type": "string", "format": "date-time", "description": "수집 완료 시각 (ISO 8601, 시간대 포함)" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "vault": { "type": "string", "minLength": 1 },
+    "cardList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "items"],
+      "properties": {
+        "source": { "enum": ["pdm", "file"] },
+        "items": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/cardListItem" }
+        }
+      }
+    },
+    "folders": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/folder" }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "cardListItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "unit", "before", "target", "weight", "extensions"],
+      "properties": {
+        "key": { "enum": ["KPI1", "KPI2", "KPI3", "KPI4"], "description": "KPI1=P, KPI2=Q, KPI3=C, KPI4=D" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "unit": { "$ref": "#/$defs/nullableString" },
+        "before": { "$ref": "#/$defs/nullableString" },
+        "target": { "$ref": "#/$defs/nullableString" },
+        "weight": { "$ref": "#/$defs/nullableString" },
+        "extensions": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "folder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["folderId", "path", "name", "nestedUnder", "variables", "files"],
+      "properties": {
+        "folderId": { "type": "integer" },
+        "path": { "type": "string" },
+        "name": { "type": "string" },
+        "nestedUnder": { "type": ["integer", "null"], "description": "상위 KPI 폴더 ID. 값이 있으면 프로젝트로 계산하지 않음 (요구사항 10)" },
+        "variables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["projectNo", "projectName", "startDate", "finishDate", "targetDate", "cost"],
+          "properties": {
+            "projectNo": { "$ref": "#/$defs/nullableString" },
+            "projectName": { "$ref": "#/$defs/nullableString" },
+            "startDate": { "$ref": "#/$defs/nullableString" },
+            "finishDate": { "$ref": "#/$defs/nullableString" },
+            "targetDate": { "$ref": "#/$defs/nullableString" },
+            "cost": { "$ref": "#/$defs/nullableString" }
+          }
+        },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/file" } }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileId", "name", "folderPath", "revisions"],
+      "properties": {
+        "fileId": { "type": "integer" },
+        "name": { "type": "string" },
+        "folderPath": { "type": "string" },
+        "revisions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "승인 리비전 이름, 오래된 순. 미승인 파일은 빈 배열"
+        }
+      }
+    }
+  }
+}

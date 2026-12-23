@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://solko.local/kpi/settings.schema.json",
+  "title": "SOLKO KPI Dashboard - 설정 (v2, 2026.12.23)",
+  "description": "수집기·서버·화면이 함께 쓰는 설정. 비밀번호는 'enc:v1:'로 시작하는 암호문으로 저장한다 (빈 값 허용).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["refreshMinutes", "dataDir", "server", "pdm", "database", "variables", "cardList"],
+  "properties": {
+    "refreshMinutes": { "enum": [10, 30, 60], "description": "수집 주기(분). 처음 값 10" },
+    "dataDir": { "type": "string", "description": "수집 결과·로그·암호화 키 폴더 (config 폴더 기준 상대 경로 가능)" },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["port"],
+      "properties": { "port": { "type": "integer", "minimum": 1, "maximum": 65535 } }
+    },
+    "pdm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vault", "user", "password", "loginGroup", "admins"],
+      "properties": {
+        "vault": { "type": "string", "minLength": 1, "description": "Vault 이름" },
+        "user": { "type": "string", "description": "수집기가 로그인할 PDM 계정. 비우면 현재 Windows 사용자의 PDM 로그인 사용(개발용)" },
+        "password": { "type": "string", "description": "암호문 enc:v1:... 또는 빈 값" },
+        "loginGroup": { "type": "string", "minLength": 1, "description": "대시보드에 로그인할 수 있는 Vault 그룹" },
+        "admins": { "type": "array", "items": { "type": "string" }, "description": "설정 화면을 고칠 수 있는 PDM 계정 (대소문자 무시)" }
+      }
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["server", "name", "auth", "user", "password"],
+      "description": "Vault 데이터베이스 정보. 현재 기능에서는 보관·연결 테스트용",
+      "properties": {
+        "server": { "type": "string" },
+        "name": { "type": "string" },
+        "auth": { "enum": ["windows", "sql"] },
+        "user": { "type": "string" },
+        "password": { "type": "string" }
+      }
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kpi", "projectNo", "projectName", "startDate", "finishDate", "targetDate", "cost"],
+      "description": "폴더 데이터 카드 변수 이름 (대소문자 무시)",
+      "properties": {
+        "kpi": { "type": "string" },
+        "projectNo": { "type": "string" },
+        "projectName": { "type": "string" },
+        "startDate": { "type": "string" },
+        "finishDate": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "cost": { "type": "string" }
+      }
+    },
+    "cardList": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "KPI1~4 카드 목록 (PDM 카드 목록과 같은 값을 관리). 없는 KPI는 넣지 않음",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "name", "unit", "before", "target", "weight", "extensions"],
+        "properties": {
+          "key": { "enum": ["KPI1", "KPI2", "KPI3", "KPI4"] },
+          "name": { "type": ["string", "null"] },
+          "unit": { "type": ["string", "null"] },
+          "before": { "type": ["string", "null"] },
+          "target": { "type": ["string", "null"] },
+          "weight": { "type": ["string", "null"] },
+          "extensions": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

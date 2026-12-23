@@ -1,0 +1,19 @@
+node_modules/
+dist/
+data/*
+!data/.gitkeep
+collector/**/bin/
+collector/**/obj/
+dist-demo/
+dist-package/
+
+# 비밀번호 암호화 키는 절대 올리지 않음 (data 폴더 밖에 생겨도)
+secret.key
+*.log
+*.log.old
+*.tmp
+
+# 편집기
+.vs/
+.vscode/
+*.user

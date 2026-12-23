@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0",
+  "collectedAt": "2026-12-22T16:30:00+09:00",
+  "durationMs": 4210,
+  "vault": "PDM_DEMO",
+  "cardList": {
+    "source": "pdm",
+    "items": [
+      {
+        "key": "KPI1",
+        "name": "제조 리드 타임",
+        "unit": "일",
+        "before": "40",
+        "target": "30",
+        "weight": "0.3",
+        "extensions": null
+      },
+      {
+        "key": "KPI2",
+        "name": "공정 불량율",
+        "unit": "%",
+        "before": "20",
+        "target": "10",
+        "weight": "0.3",
+        "extensions": "dwg, .SLDDRW"
+      },
+      {
+        "key": "KPI3",
+        "name": "제품 원가",
+        "unit": "원",
+        "before": "2,000,000",
+        "target": "1,500,000",
+        "weight": "0.2",
+        "extensions": null
+      },
+      {
+        "key": "KPI4",
+        "name": "납기 단축",
+        "unit": "일",
+        "before": null,
+        "target": "5",
+        "weight": "0.2",
+        "extensions": null
+      }
+    ]
+  },
+  "folders": [
+    {
+      "folderId": 101,
+      "path": "\\Projects\\PRJ2505-01",
+      "name": "PRJ2505-01",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "PRJ2505-01",
+        "projectName": "정상 프로젝트",
+        "startDate": "2025-05-02",
+        "finishDate": "2025-05-31",
+        "targetDate": "2025-06-06",
+        "cost": "1,500,000"
+      },
+      "files": [
+        {
+          "fileId": 5001,
+          "name": "BASE-PLATE.SLDDRW",
+          "folderPath": "\\Projects\\PRJ2505-01\\Drawings",
+          "revisions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "fileId": 5002,
+          "name": "BRACKET.dwg",
+          "folderPath": "\\Projects\\PRJ2505-01\\Drawings",
+          "revisions": [
+            "A"
+          ]
+        },
+        {
+          "fileId": 5003,
+          "name": "COVER.dwg",
+          "folderPath": "\\Projects\\PRJ2505-01\\Drawings",
+          "revisions": []
+        },
+        {
+          "fileId": 5004,
+          "name": "MANUAL.pdf",
+          "folderPath": "\\Projects\\PRJ2505-01\\Docs",
+          "revisions": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "folderId": 105,
+      "path": "\\Projects\\PRJ2505-01\\Sub-Assembly",
+      "name": "Sub-Assembly",
+      "nestedUnder": 101,
+      "variables": {
+        "projectNo": "SUB-99",
+        "projectName": "중첩 KPI 폴더",
+        "startDate": "2025-05-10",
+        "finishDate": "2025-05-20",
+        "targetDate": "2025-05-25",
+        "cost": "500,000"
+      },
+      "files": []
+    },
+    {
+      "folderId": 102,
+      "path": "\\Projects\\PRJ2506-02",
+      "name": "PRJ2506-02",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "PRJ2506-02",
+        "projectName": "납기 지연·만원 입력",
+        "startDate": "2025-06-10",
+        "finishDate": "2025-07-19",
+        "targetDate": "2025-07-14",
+        "cost": "150만원"
+      },
+      "files": [
+        {
+          "fileId": 5101,
+          "name": "X.dwg",
+          "folderPath": "\\Projects\\PRJ2506-02",
+          "revisions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "fileId": 5102,
+          "name": "Y.DWG",
+          "folderPath": "\\Projects\\PRJ2506-02",
+          "revisions": [
+            "A"
+          ]
+        },
+        {
+          "fileId": 5103,
+          "name": "Z.dwg",
+          "folderPath": "\\Projects\\PRJ2506-02",
+          "revisions": [
+            "A"
+          ]
+        },
+        {
+          "fileId": 5104,
+          "name": "W.dwg",
+          "folderPath": "\\Projects\\PRJ2506-02",
+          "revisions": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "folderId": 103,
+      "path": "\\Projects\\PRJ2507-03",
+      "name": "PRJ2507-03",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "PRJ2507-03",
+        "projectName": "진행 중·미승인만",
+        "startDate": "2025-07-22",
+        "finishDate": null,
+        "targetDate": "2025-08-20",
+        "cost": "1000000 원"
+      },
+      "files": [
+        {
+          "fileId": 5201,
+          "name": "A1.dwg",
+          "folderPath": "\\Projects\\PRJ2507-03",
+          "revisions": []
+        },
+        {
+          "fileId": 5202,
+          "name": "A2.dwg",
+          "folderPath": "\\Projects\\PRJ2507-03",
+          "revisions": []
+        }
+      ]
+    },
+    {
+      "folderId": 104,
+      "path": "\\Projects\\PRJ2412-04",
+      "name": "PRJ2412-04",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "PRJ2412-04",
+        "projectName": "같은 이름 파일·납기=시작",
+        "startDate": "2024-12-15",
+        "finishDate": "2025-01-03",
+        "targetDate": "2024-12-15",
+        "cost": "  "
+      },
+      "files": [
+        {
+          "fileId": 5301,
+          "name": "PART.dwg",
+          "folderPath": "\\Projects\\PRJ2412-04\\Drawings",
+          "revisions": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "fileId": 5302,
+          "name": "part.DWG",
+          "folderPath": "\\Projects\\PRJ2412-04\\Old",
+          "revisions": [
+            "A"
+          ]
+        },
+        {
+          "fileId": 5303,
+          "name": "S.slddrw",
+          "folderPath": "\\Projects\\PRJ2412-04\\Drawings",
+          "revisions": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "folderId": 106,
+      "path": "\\Projects\\PRJ2510-06",
+      "name": "PRJ2510-06",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": null,
+        "projectName": null,
+        "startDate": "2025.10.01",
+        "finishDate": "2025-10-01",
+        "targetDate": "2025-10-05",
+        "cost": "2,000,000"
+      },
+      "files": []
+    },
+    {
+      "folderId": 107,
+      "path": "\\Projects\\PRJ2511-07",
+      "name": "PRJ2511-07",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "PRJ2511-07",
+        "projectName": "날짜·비용 형식 오류",
+        "startDate": "2025-13-01",
+        "finishDate": "2025-11-30",
+        "targetDate": "2025-12-10",
+        "cost": "abc"
+      },
+      "files": [
+        {
+          "fileId": 5401,
+          "name": "Q1.dwg",
+          "folderPath": "\\Projects\\PRJ2511-07",
+          "revisions": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

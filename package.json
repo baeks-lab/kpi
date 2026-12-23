@@ -1,0 +1,22 @@
+{
+  "name": "solko-kpi-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SOLKO KPI Dashboard - SOLIDWORKS PDM 기반 스마트공장 KPI 대시보드",
+  "workspaces": [
+    "packages/core",
+    "apps/server",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "npm run build -w packages/core && npm run build -w apps/web && npm run build -w apps/server",
+    "test": "npm run build -w packages/core && npm run test -w packages/core && npm run test -w apps/server",
+    "dev:server": "npm run dev -w apps/server",
+    "dev:web": "npm run dev -w apps/web",
+    "start": "npm start -w apps/server",
+    "start:sample": "npm start -w apps/server -- --data ../../samples/collect-result.sample.json"
+  }
+}

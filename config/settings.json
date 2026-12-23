@@ -1,0 +1,70 @@
+{
+  "refreshMinutes": 10,
+  "dataDir": "../data",
+  "server": {
+    "port": 3100
+  },
+  "pdm": {
+    "vault": "PDM_DEMO",
+    "user": "admin",
+    "loginGroup": "KPI",
+    "admins": [
+      "Admin"
+    ],
+    "password": "enc:v1:58setVH275NYnDjWYijEN+lSdc1AT87yEo5T3tmN2w7J"
+  },
+  "database": {
+    "server": "NOTEBOOK-BAEK",
+    "name": "PDM_DEMO",
+    "auth": "windows",
+    "user": "",
+    "password": ""
+  },
+  "variables": {
+    "kpi": "KPI",
+    "projectNo": "Project number",
+    "projectName": "Project Name",
+    "startDate": "Start Date",
+    "finishDate": "Finish Date",
+    "targetDate": "Target Date",
+    "cost": "Cost"
+  },
+  "cardList": [
+    {
+      "key": "KPI1",
+      "name": "제조 리드 타임",
+      "unit": "일",
+      "before": "90",
+      "target": "70",
+      "weight": "0.3",
+      "extensions": null
+    },
+    {
+      "key": "KPI2",
+      "name": "공정 불량율",
+      "unit": "%",
+      "before": "20",
+      "target": "12",
+      "weight": "0.3",
+      "extensions": "sldasm, sldprt, slddrw, dwg"
+    },
+    {
+      "key": "KPI3",
+      "name": "제품 원가",
+      "unit": "원",
+      "before": "650000",
+      "target": "450000",
+      "weight": "0.2",
+      "extensions": null
+    },
+    {
+      "key": "KPI4",
+      "name": "납기 단축",
+      "unit": "일",
+      "before": "0",
+      "target": "5",
+      "weight": "0.2",
+      "extensions": null
+    }
+  ]
+}

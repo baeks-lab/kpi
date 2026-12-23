@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "1.0",
+  "collectedAt": "2026-12-23T10:00:00+09:00",
+  "durationMs": 0,
+  "vault": "PDM_DEMO",
+  "cardList": {
+    "source": "pdm",
+    "items": [
+      {
+        "key": "KPI1",
+        "name": "제조 리드 타임",
+        "unit": "일",
+        "before": "90",
+        "target": "70",
+        "weight": "0.3",
+        "extensions": null
+      },
+      {
+        "key": "KPI2",
+        "name": "공정 불량율",
+        "unit": "%",
+        "before": "20",
+        "target": "12",
+        "weight": "0.3",
+        "extensions": "sldasm, sldprt, slddrw, dwg"
+      },
+      {
+        "key": "KPI3",
+        "name": "제품 원가",
+        "unit": "원",
+        "before": "650000",
+        "target": "450000",
+        "weight": "0.2",
+        "extensions": null
+      },
+      {
+        "key": "KPI4",
+        "name": "납기 단축",
+        "unit": "일",
+        "before": "0",
+        "target": "5",
+        "weight": "0.2",
+        "extensions": null
+      }
+    ]
+  },
+  "warnings": [],
+  "folders": [
+    {
+      "folderId": 1298,
+      "path": "\\PROJECT\\GUNYANG",
+      "name": "GUNYANG",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": null,
+        "projectName": null,
+        "startDate": "2026-09-01",
+        "finishDate": "2026-12-01",
+        "targetDate": "2026-12-10",
+        "cost": "400000"
+      },
+      "files": [
+        {
+          "fileId": 1,
+          "name": "MSB20S-120L(G30).SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 2,
+          "name": "MSB20S BLOCK.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 3,
+          "name": "25204-02FBRUP-2202-602A.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 4,
+          "name": "25204-02FBRUP-2202-602.SLDASM",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 5,
+          "name": "25204-02FBRUP-2202-601A.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 6,
+          "name": "25204-02FBRUP-2202-601.SLDASM",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 7,
+          "name": "25204-02FBRUP-2202-507.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 8,
+          "name": "25204-02FBRUP-2202-506.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 9,
+          "name": "25204-02FBRUP-2202-505.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 10,
+          "name": "25204-02FBRUP-2202-504.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 11,
+          "name": "25204-02FBRUP-2202-503.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 12,
+          "name": "25204-02FBRUP-2202-502.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 13,
+          "name": "25204-02FBRUP-2202-501.SLDASM",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 14,
+          "name": "25204-02FBRUP-2202-013.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 15,
+          "name": "25204-02FBRUP-2202-013.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 16,
+          "name": "25204-02FBRUP-2202-012.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 17,
+          "name": "25204-02FBRUP-2202-012.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 18,
+          "name": "25204-02FBRUP-2202-011.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 19,
+          "name": "25204-02FBRUP-2202-011.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 20,
+          "name": "25204-02FBRUP-2202-010.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 21,
+          "name": "25204-02FBRUP-2202-010.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 22,
+          "name": "25204-02FBRUP-2202-009.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 23,
+          "name": "25204-02FBRUP-2202-009.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 24,
+          "name": "25204-02FBRUP-2202-008.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 25,
+          "name": "25204-02FBRUP-2202-008.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 26,
+          "name": "25204-02FBRUP-2202-007.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 27,
+          "name": "25204-02FBRUP-2202-007.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 28,
+          "name": "25204-02FBRUP-2202-006.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 29,
+          "name": "25204-02FBRUP-2202-006.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 30,
+          "name": "25204-02FBRUP-2202-005.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 31,
+          "name": "25204-02FBRUP-2202-005.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 32,
+          "name": "25204-02FBRUP-2202-004.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 33,
+          "name": "25204-02FBRUP-2202-004.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 34,
+          "name": "25204-02FBRUP-2202-003.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 35,
+          "name": "25204-02FBRUP-2202-003.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 36,
+          "name": "25204-02FBRUP-2202-001.SLDPRT",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 37,
+          "name": "25204-02FBRUP-2202-001.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 38,
+          "name": "25204-02FBRUP-2202-000.SLDDRW",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01"
+          ]
+        },
+        {
+          "fileId": 39,
+          "name": "25204-02FBRUP-2202-000.SLDASM",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": [
+            "R00",
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "fileId": 40,
+          "name": "25204-02FBRUP-2202-000_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 41,
+          "name": "25204-02FBRUP-2202-001_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 42,
+          "name": "25204-02FBRUP-2202-003_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 43,
+          "name": "25204-02FBRUP-2202-004_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 44,
+          "name": "25204-02FBRUP-2202-005_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 45,
+          "name": "25204-02FBRUP-2202-006_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 46,
+          "name": "25204-02FBRUP-2202-007_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 47,
+          "name": "25204-02FBRUP-2202-008_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 48,
+          "name": "25204-02FBRUP-2202-009_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 49,
+          "name": "25204-02FBRUP-2202-010_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 50,
+          "name": "25204-02FBRUP-2202-011_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 51,
+          "name": "25204-02FBRUP-2202-012_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 52,
+          "name": "25204-02FBRUP-2202-013_R00.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 53,
+          "name": "25204-02FBRUP-2202-000_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 54,
+          "name": "25204-02FBRUP-2202-001_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 55,
+          "name": "25204-02FBRUP-2202-003_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 56,
+          "name": "25204-02FBRUP-2202-004_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 57,
+          "name": "25204-02FBRUP-2202-005_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 58,
+          "name": "25204-02FBRUP-2202-006_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 59,
+          "name": "25204-02FBRUP-2202-007_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 60,
+          "name": "25204-02FBRUP-2202-008_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 61,
+          "name": "25204-02FBRUP-2202-009_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 62,
+          "name": "25204-02FBRUP-2202-010_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 63,
+          "name": "25204-02FBRUP-2202-011_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 64,
+          "name": "25204-02FBRUP-2202-012_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        },
+        {
+          "fileId": 65,
+          "name": "25204-02FBRUP-2202-013_R01.dwg",
+          "folderPath": "\\PROJECT\\GUNYANG\\2202",
+          "revisions": []
+        }
+      ]
+    },
+    {
+      "folderId": 1299,
+      "path": "\\PROJECT\\GUNYANG\\2202",
+      "name": "2202",
+      "nestedUnder": 1298,
+      "variables": {
+        "projectNo": null,
+        "projectName": null,
+        "startDate": "2026-09-01",
+        "finishDate": "2026-12-01",
+        "targetDate": "2026-12-10",
+        "cost": "400000"
+      },
+      "files": []
+    },
+    {
+      "folderId": 1803,
+      "path": "\\PROJECT\\KPI_TEST\\KPI_TEST_01",
+      "name": "KPI_TEST_01",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "KPI-T01",
+        "projectName": "정상·개선전=개선후",
+        "startDate": "2026-03-02",
+        "finishDate": "2026-05-30",
+        "targetDate": "2026-06-05",
+        "cost": "450,000"
+      },
+      "files": []
+    },
+    {
+      "folderId": 1804,
+      "path": "\\PROJECT\\KPI_TEST\\KPI_TEST_02",
+      "name": "KPI_TEST_02",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "KPI-T02",
+        "projectName": "진행 중",
+        "startDate": "2026-10-05",
+        "finishDate": null,
+        "targetDate": "2026-12-31",
+        "cost": "1,000,000원"
+      },
+      "files": []
+    },
+    {
+      "folderId": 1805,
+      "path": "\\PROJECT\\KPI_TEST\\KPI_TEST_03",
+      "name": "KPI_TEST_03",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "KPI-T03",
+        "projectName": "납기 지연·만원 입력",
+        "startDate": "2026-04-01",
+        "finishDate": "2026-07-15",
+        "targetDate": "2026-07-10",
+        "cost": "50만원"
+      },
+      "files": []
+    },
+    {
+      "folderId": 1806,
+      "path": "\\PROJECT\\KPI_TEST\\KPI_TEST_04",
+      "name": "KPI_TEST_04",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "KPI-T04",
+        "projectName": "작년 시작",
+        "startDate": "2025-11-20",
+        "finishDate": "2026-01-10",
+        "targetDate": "2026-01-20",
+        "cost": "300000"
+      },
+      "files": []
+    },
+    {
+      "folderId": 1808,
+      "path": "\\PROJECT\\KPI_TEST\\KPI_TEST_06",
+      "name": "KPI_TEST_06",
+      "nestedUnder": null,
+      "variables": {
+        "projectNo": "KPI-T06",
+        "projectName": "납기일=시작일·비용 없음",
+        "startDate": "2026-08-03",
+        "finishDate": "2026-08-20",
+        "targetDate": "2026-08-03",
+        "cost": null
+      },
+      "files": []
+    }
+  ]
+}
