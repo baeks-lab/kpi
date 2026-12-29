@@ -1,0 +1,7 @@
+<Project>
+  <!-- PDM API 참조 파일을 못 찾으면 알아보기 쉬운 메시지로 멈춘다 (Directory.Build.props 참고) -->
+  <Target Name="SolkoCheckPdmInterop" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(PdmInteropPath)' == '' or !Exists('$(PdmInteropPath)')">
+    <Error Text="SOLIDWORKS PDM 클라이언트의 EPDM.Interop.epdm.dll 을 찾지 못했습니다. PDM 클라이언트를 설치하거나, dotnet build -p:PdmInteropPath=&quot;dll 전체 경로&quot; 로 지정하세요. (지금 값: '$(PdmInteropPath)')" />
+  </Target>
+</Project>

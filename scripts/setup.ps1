@@ -7,7 +7,7 @@
     1-설치.bat /notest      (= ... -SkipTests, 테스트 생략)
 
   하는 일
-    1. 필요한 프로그램 확인 (Node.js 24 이상, .NET SDK 8, SOLIDWORKS PDM 클라이언트)
+    1. 필요한 프로그램 확인 (Node.js 24 이상, .NET SDK 8, SOLIDWORKS PDM 클라이언트 - 설치 경로는 자동으로 찾음)
     2. 화면·서버 빌드 (npm ci, npm run build)
     3. 수집기·웹 실행기 빌드 (dotnet build, Release)
     4. 자동 테스트와 수집기 자체 점검
@@ -36,9 +36,13 @@ Write-Host "  Node.js $nv"
 $sdk = (dotnet --list-sdks 2>$null) | Where-Object { $_ -match '^8\.' }
 if (-not $sdk) { Fail '.NET SDK 8 이 없습니다. https://dotnet.microsoft.com/download/dotnet/8.0 에서 SDK(x64)를 설치하세요.' }
 Write-Host "  .NET SDK $(($sdk | Select-Object -Last 1).Split(' ')[0])"
-$interop = 'C:\Program Files\SOLIDWORKS PDM\EPDM.Interop.epdm.dll'
-if (-not (Test-Path $interop)) { Fail "SOLIDWORKS PDM 클라이언트가 없습니다 ($interop). PDM 클라이언트를 설치하고 Vault 보기를 만드세요." }
-Write-Host '  SOLIDWORKS PDM 클라이언트 있음'
+. (Join-Path $PSScriptRoot '_common.ps1')
+$interop = Find-PdmInterop
+if (-not $interop) {
+    Fail ('SOLIDWORKS PDM 클라이언트(EPDM.Interop.epdm.dll)를 찾지 못했습니다. PDM 클라이언트를 설치하세요. ' +
+          '다른 위치에 있으면 set PdmInteropPath=<dll 전체 경로> 를 실행한 뒤 같은 창에서 다시 설치하세요.')
+}
+Write-Host "  SOLIDWORKS PDM 클라이언트: $interop"
 if (-not (Test-Path (Join-Path $root 'config\settings.json'))) { Fail 'config\settings.json 이 없습니다.' }
 
 Step '[2] 화면·서버 빌드'
@@ -50,7 +54,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'npm run build' }
 Step '[3] 수집기·웹 실행기 빌드'
 foreach ($p in 'collector\SolkoKpi.Collector', 'collector\SolkoKpi.WebHost') {
     $svc = Get-Service SolkoKpi* -ErrorAction SilentlyContinue | Where-Object Status -eq 'Running'
-    dotnet build $p -c Release --nologo -v q
+    dotnet build $p -c Release --nologo -v q "-p:PdmInteropPath=$interop"
     if ($LASTEXITCODE -ne 0) {
         if ($svc) { Fail "$p 빌드 실패. 서비스가 실행 중이면 먼저 멈추세요 (실행 중인 파일은 덮어쓸 수 없음)." }
         Fail "$p 빌드 실패"

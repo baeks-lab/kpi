@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    SOLIDWORKS PDM API 참조 파일(EPDM.Interop.epdm.dll) 위치.
+    PDM 클라이언트 설치 경로가 버전·설치 방식에 따라 다르므로 아래 순서로 찾는다.
+      1. 빌드할 때 지정: dotnet build -p:PdmInteropPath="...\EPDM.Interop.epdm.dll"
+         (scripts\setup.ps1 이 찾아서 넘겨 줌. 같은 이름의 환경 변수도 됨)
+      2. C:\Program Files\SOLIDWORKS PDM\
+      3. C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS PDM\
+    빌드할 때만 필요하다. 실행할 때는 그 PC에 설치된 PDM 클라이언트를 쓴다 (EmbedInteropTypes).
+  -->
+  <PropertyGroup>
+    <_PdmProgramFiles>$(ProgramW6432)</_PdmProgramFiles>
+    <_PdmProgramFiles Condition="'$(_PdmProgramFiles)' == ''">C:\Program Files</_PdmProgramFiles>
+    <PdmInteropPath Condition="'$(PdmInteropPath)' == '' and Exists('$(_PdmProgramFiles)\SOLIDWORKS PDM\EPDM.Interop.epdm.dll')">$(_PdmProgramFiles)\SOLIDWORKS PDM\EPDM.Interop.epdm.dll</PdmInteropPath>
+    <PdmInteropPath Condition="'$(PdmInteropPath)' == '' and Exists('$(_PdmProgramFiles)\SOLIDWORKS Corp\SOLIDWORKS PDM\EPDM.Interop.epdm.dll')">$(_PdmProgramFiles)\SOLIDWORKS Corp\SOLIDWORKS PDM\EPDM.Interop.epdm.dll</PdmInteropPath>
+  </PropertyGroup>
+</Project>

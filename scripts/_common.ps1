@@ -21,3 +21,28 @@ function Invoke-AsAdmin([string]$ScriptPath, [hashtable]$BoundParameters) {
 function Wait-End([bool]$PauseAtEnd) {
     if ($PauseAtEnd) { Write-Host ''; Read-Host '엔터를 누르면 창을 닫습니다' | Out-Null }
 }
+
+# SOLIDWORKS PDM API 참조 파일(EPDM.Interop.epdm.dll)을 찾는다. 못 찾으면 빈 문자열.
+# 설치 경로가 PDM 버전·설치 방식에 따라 다르다 (예: SOLIDWORKS PDM, SOLIDWORKS Corp\SOLIDWORKS PDM).
+function Find-PdmInterop {
+    $name = 'EPDM.Interop.epdm.dll'
+    if ($env:PdmInteropPath -and (Test-Path $env:PdmInteropPath)) { return (Resolve-Path $env:PdmInteropPath).Path }
+    $pf = if ($env:ProgramW6432) { $env:ProgramW6432 } else { 'C:\Program Files' }
+    $dirs = @("$pf\SOLIDWORKS PDM", "$pf\SOLIDWORKS Corp\SOLIDWORKS PDM")
+    # PDM API(ConisioLib.EdmVault)가 등록된 폴더
+    try {
+        $clsid = (Get-ItemProperty 'Registry::HKEY_CLASSES_ROOT\ConisioLib.EdmVault\CLSID' -ErrorAction Stop).'(default)'
+        foreach ($k in 'LocalServer32', 'InprocServer32') {
+            $v = (Get-ItemProperty "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid\$k" -ErrorAction SilentlyContinue).'(default)'
+            # 예: "C:\...\SOLIDWORKS PDM\ConisioAdmin.exe" /automation → 실행 파일 경로만
+            if ($v -match '^\s*"([^"]+)"' -or $v -match '^\s*(.+?\.(exe|dll))') { $dirs += Split-Path -Parent $Matches[1] }
+        }
+    } catch { }
+    foreach ($d in $dirs) { $f = Join-Path $d $name; if (Test-Path $f) { return $f } }
+    # 마지막으로 Program Files\SOLIDWORKS* 아래를 찾아본다
+    $hit = Get-ChildItem "$pf\SOLIDWORKS*" -Directory -ErrorAction SilentlyContinue |
+        ForEach-Object { Get-ChildItem $_.FullName -Filter $name -Recurse -Depth 3 -ErrorAction SilentlyContinue } |
+        Select-Object -First 1
+    if ($hit) { return $hit.FullName }
+    return ''
+}

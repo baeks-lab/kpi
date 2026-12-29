@@ -17,7 +17,7 @@
   <ItemGroup>
     <!-- PDM 클라이언트 설치 경로 (notebook-baek에서 확인) -->
     <Reference Include="EPDM.Interop.epdm">
-      <HintPath>C:\Program Files\SOLIDWORKS PDM\EPDM.Interop.epdm.dll</HintPath>
+      <HintPath>$(PdmInteropPath)</HintPath> <!-- collector\Directory.Build.props 참고 -->
       <EmbedInteropTypes>true</EmbedInteropTypes>
     </Reference>
   </ItemGroup>

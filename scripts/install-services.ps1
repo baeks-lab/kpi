@@ -58,7 +58,9 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'; $env:DOTNET_NOLOGO = '1'
 foreach ($p in @(@{ Exe = $collectorExe; Proj = 'collector\SolkoKpi.Collector' }, @{ Exe = $webExe; Proj = 'collector\SolkoKpi.WebHost' })) {
     if (-not (Test-Path $p.Exe)) {
         Write-Host "  빌드: $($p.Proj)"
-        dotnet build (Join-Path $root $p.Proj) -c Release --nologo -v q | Out-Host
+        $interop = Find-PdmInterop
+        if (-not $interop) { throw 'SOLIDWORKS PDM 클라이언트(EPDM.Interop.epdm.dll)를 찾지 못했습니다. 1-설치.bat 을 먼저 실행하세요.' }
+        dotnet build (Join-Path $root $p.Proj) -c Release --nologo -v q "-p:PdmInteropPath=$interop" | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "빌드 실패: $($p.Proj)" }
     }
     Write-Host "  있음: $($p.Exe)"
