@@ -45,7 +45,8 @@ function setup(opts: { withData?: boolean; status?: object; group?: object } = {
   const configDir = path.join(dir, "config");
   fs.mkdirSync(configDir);
   fs.mkdirSync(path.join(dir, "data"));
-  fs.copyFileSync(path.join(REPO_ROOT, "config/settings.json"), path.join(configDir, "settings.json"));
+  // 운영 설정(config/settings.json)은 서버마다 다르므로 테스트는 고정된 설정을 쓴다
+  fs.copyFileSync(path.join(REPO_ROOT, "apps/server/test/fixtures/settings.json"), path.join(configDir, "settings.json"));
   if (opts.withData !== false) fs.copyFileSync(SAMPLE, path.join(dir, "data/collect-result.json"));
   if (opts.status) fs.writeFileSync(path.join(dir, "data/collect-status.json"), JSON.stringify(opts.status));
   if (opts.group) fs.writeFileSync(path.join(dir, "data/kpi-group.json"), JSON.stringify(opts.group));
