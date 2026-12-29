@@ -212,6 +212,19 @@ function calcD(p: Project, card: CardListItem): RowOrReason {
 
 // ───────── 공개 함수 ─────────
 
+/** 중첩된 KPI 폴더의 맨 위 KPI 폴더 ID. 목록에 없는 ID나 순환이 있으면 거기서 멈춘다 */
+function topKpiFolder(id: number, byId: Map<number, { nestedUnder?: number | null }>): number {
+  const seen = new Set<number>();
+  let cur = id;
+  while (!seen.has(cur)) {
+    seen.add(cur);
+    const up = byId.get(cur)?.nestedUnder;
+    if (up == null) break;
+    cur = up;
+  }
+  return cur;
+}
+
 /** 화면 탭: 카드 목록에 등록된 KPI만, KPI1→KPI4 순 */
 export function listKpis(result: CollectResult): KpiSummary[] {
   return KEY_ORDER.flatMap((key) => {
@@ -235,13 +248,17 @@ export function computeKpi(result: CollectResult, key: KpiKey, search?: KpiSearc
 
   const rows: KpiRow[] = [];
   const excluded: ExcludedProject[] = [];
+  const byId = new Map(result.folders.map((f) => [f.folderId, f]));
+  const nested = new Map<number, number>(); // 최상위 KPI 폴더 ID → 그 아래 하위 KPI 폴더 수
 
   for (const folder of result.folders) {
     const p = toProject(folder);
     const exclude = (reason: string) => excluded.push({ folderId: folder.folderId, projectNo: p.projectNo, reason });
 
     if (folder.nestedUnder != null) {
-      exclude(`상위 KPI 폴더(ID ${folder.nestedUnder})에 포함 — 최상위만 계산`);
+      // 중첩 KPI 폴더는 최상위만 계산 (요구사항 10). 목록에는 최상위 프로젝트별로 묶어 한 줄만 보여 준다
+      const top = topKpiFolder(folder.nestedUnder, byId);
+      nested.set(top, (nested.get(top) ?? 0) + 1);
       continue;
     }
     if (from) {
@@ -257,6 +274,16 @@ export function computeKpi(result: CollectResult, key: KpiKey, search?: KpiSearc
 
     if (typeof r === "string") exclude(r);
     else rows.push(r);
+  }
+
+  for (const [top, count] of nested) {
+    const f = byId.get(top);
+    excluded.push({
+      folderId: top,
+      projectNo: f ? toProject(f).projectNo : `폴더 ID ${top}`,
+      reason: `하위 KPI 폴더 ${count}개는 이 프로젝트에 포함 (최상위 폴더만 계산)`,
+      nestedCount: count,
+    });
   }
 
   rows.sort((a, b) =>

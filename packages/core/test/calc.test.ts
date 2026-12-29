@@ -151,10 +151,28 @@ describe("샘플 기대값 — 검색 조건 없음", () => {
       ["PRJ2510-06", 1, 97.5, 390],
     ]);
     expect(reasons(r)).toMatchObject({
-      "SUB-99": expect.stringContaining("최상위만"),
       "PRJ2507-03": "완료일 없음 (진행 중)",
       "PRJ2511-07": "시작일 형식 오류",
     });
+  });
+
+  it("중첩 KPI 폴더는 최상위 프로젝트별 한 줄로 묶음", () => {
+    const r = calc("KPI1");
+    const nested = r.excluded.filter((e) => e.nestedCount != null);
+    expect(nested).toHaveLength(1);
+    expect(nested[0]).toMatchObject({ folderId: 101, nestedCount: 1 });
+    expect(nested[0].reason).toContain("하위 KPI 폴더 1개");
+    expect(r.excluded.some((e) => e.projectNo === "SUB-99")).toBe(false);
+  });
+
+  it("하위 KPI 폴더가 여러 단계·여러 개여도 맨 위 프로젝트 한 줄", () => {
+    const base = structuredClone(sample);
+    const top = base.folders.find((f) => f.folderId === 101)!;
+    const mk = (id: number, under: number) => ({ ...structuredClone(top), folderId: id, nestedUnder: under, path: `${top.path}\\sub${id}` });
+    base.folders.push(mk(901, 101), mk(902, 901), mk(903, 902));
+    const r = computeKpi(base, "KPI1")!;
+    const nested = r.excluded.filter((e) => e.nestedCount != null);
+    expect(nested).toEqual([expect.objectContaining({ folderId: 101, nestedCount: 4 })]);
   });
 
   it("Q 공정 불량율", () => {

@@ -105,6 +105,7 @@ KPI_DATA_FILE=samples/collect-result.sample.json npm run dev -w apps/server
 | `rows[].current` | 개선후 값. P: 일, Q: %, C: 원, D: 단축일 |
 | `rows[].fileCount` | Q: 승인 파일 수 / C: 파일 수 / P·D: `null` |
 | `rows[].changeCount` | Q: 설계변경 횟수 합 / 그 외 `null` |
+| `excluded[]` | 계산에서 빠진 프로젝트와 이유. `nestedCount`가 있는 항목은 빠진 프로젝트가 아니라, 그 최상위 KPI 폴더 아래에서 따로 세지 않은 하위 KPI 폴더 수 (프로젝트별 한 줄로 묶음) |
 | `rows[].improvementRate`, `achievementRate` | %. 카드 목록 값이 없으면 `null` → 화면에 "-" |
 | `excluded[]` | 표시하지 않은 프로젝트와 이유 |
 

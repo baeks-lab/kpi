@@ -148,6 +148,11 @@ export interface ExcludedProject {
   folderId: number;
   projectNo: string;
   reason: string;
+  /**
+   * 있으면 '빠진 프로젝트'가 아니라, 이 최상위 KPI 폴더 아래에 있어 계산에서 뺀 하위 KPI 폴더 수.
+   * 하위 폴더마다 한 줄씩 쌓이지 않도록 프로젝트별 한 줄로 묶는다 (folderId·projectNo 는 최상위 폴더).
+   */
+  nestedCount?: number;
 }
 
 export interface KpiResult {

@@ -232,18 +232,26 @@ export function KpiPage({ api, kpiKey, reloadToken }: { api: Api; kpiKey: KpiKey
         <Accordion variant="outlined" disableGutters sx={{ "&:before": { display: "none" } }}>
           <AccordionSummary expandIcon={<span aria-hidden>▾</span>}>
             <Typography variant="body2" color="text.secondary">
-              표시하지 않은 프로젝트 {result.excluded.length}건
+              {(() => {
+                // 하위 KPI 폴더 묶음 줄은 '빠진 프로젝트'가 아니므로 따로 센다
+                const missing = result.excluded.filter((e) => e.nestedCount == null).length;
+                const sub = result.excluded.reduce((n, e) => n + (e.nestedCount ?? 0), 0);
+                return `표시하지 않은 프로젝트 ${missing}건` + (sub > 0 ? ` · 하위 KPI 폴더 ${sub}개` : "");
+              })()}
             </Typography>
           </AccordionSummary>
           <AccordionDetails sx={{ pt: 0 }}>
             <Table size="small">
               <TableBody>
-                {result.excluded.map((e) => (
-                  <TableRow key={e.folderId}>
-                    <TableCell sx={{ width: 160, whiteSpace: "nowrap" }}>{e.projectNo}</TableCell>
-                    <TableCell sx={{ color: "text.secondary" }}>{e.reason}</TableCell>
-                  </TableRow>
-                ))}
+                {/* 실제로 빠진 프로젝트를 먼저, 하위 KPI 폴더 묶음은 뒤에 흐리게 */}
+                {[...result.excluded]
+                  .sort((a, b) => Number(a.nestedCount != null) - Number(b.nestedCount != null))
+                  .map((e) => (
+                    <TableRow key={`${e.nestedCount != null ? "n" : "x"}-${e.folderId}`}>
+                      <TableCell sx={{ width: 160, whiteSpace: "nowrap", color: e.nestedCount != null ? "text.disabled" : undefined }}>{e.projectNo}</TableCell>
+                      <TableCell sx={{ color: e.nestedCount != null ? "text.disabled" : "text.secondary" }}>{e.reason}</TableCell>
+                    </TableRow>
+                  ))}
               </TableBody>
             </Table>
           </AccordionDetails>
